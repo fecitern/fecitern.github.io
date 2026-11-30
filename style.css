@@ -384,6 +384,15 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
 .gallery__item:hover img { transform: scale(1.06); }
 
+/* Lightbox (GLightbox): exibe a foto grande, ocupando quase toda a tela, sem cortar */
+.glightbox-container .gslide-image img {
+  max-width: 94vw;
+  max-height: 94vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
 
 
 
