@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz FAPERN - Ensino Médio | Questionário Ajustado</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8f3fc 0%, #dbeafe 100%);
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 640px;
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #0284c7;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .header h1 {
+      font-size: 1.2rem;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .module-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .module-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .module-btn.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0284c7;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #0284c7;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.45;
+      color: #0f172a;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #0284c7;
+      background-color: #f0f9ff;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .option-btn.correct {
+      background-color: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background-color: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .feedback-box.correct {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback-box.wrong {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .footer {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-live {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .next-btn {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      touch-action: manipulation;
+    }
+
+    .next-btn:active {
+      background: #0369a1;
+    }
+
+    .result-screen {
+      display: none;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .result-screen h2 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .result-score {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #0284c7;
+      margin: 14px 0;
+    }
+
+    .result-screen p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #475569;
+      margin-bottom: 22px;
+    }
+
+    .restart-btn {
+      background: #16a34a;
+      color: white;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-card">
+    <div id="quiz-area">
+      <div class="header">
+        <div class="top-row">
+          <span class="badge" id="topic-badge">Tema</span>
+          <span class="counter" id="question-counter">Pergunta 1 de 30</span>
+        </div>
+        <h1>FAPERN — Ensino Médio (Questionário Ajustado)</h1>
+      </div>
+
+      <div class="module-bar" id="module-bar"></div>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="question-title" id="question-text"></div>
+
+      <div class="options" id="options-container"></div>
+
+      <div class="feedback-box" id="feedback"></div>
+
+      <div class="footer">
+        <span class="score-live" id="score-live">Pontos: 0</span>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">Próxima Pergunta</button>
+      </div>
+    </div>
+
+    <div class="result-screen" id="result-screen">
+      <h2>Parabéns por concluir!</h2>
+      <p>Você concluiu o questionário ajustado para o Ensino Médio sobre a FAPERN, ciência, tecnologia, inovação e políticas públicas no RN.</p>
+      <div class="result-score" id="score-text"></div>
+      <button class="restart-btn" onclick="restartQuiz()">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script>
+    const allQuestions = [
+      // 1. A FAPERN: quem é, o que faz e como apoia a ciência
+      {
+        topic: "1. FAPERN e Apoio à Ciência",
+        question: "1. Qual alternativa resume melhor a missão da FAPERN?",
+        options: [
+          "Fomentar a ciência, a tecnologia e a inovação como parte do desenvolvimento social, econômico e ambiental do estado.",
+          "Coordenar a execução direta de toda a pesquisa financiada no estado.",
+          "Regular a comercialização de produtos tecnológicos e patentes no RN.",
+          "Substituir instituições de ensino e pesquisa na execução de suas atividades finalísticas."
+        ],
+        answer: 0 // A
+      },
+      {
+        topic: "1. FAPERN e Apoio à Ciência",
+        question: "2. O que caracteriza a função de fomento exercida pela FAPERN?",
+        options: [
+          "Executar diretamente toda a pesquisa financiada.",
+          "Fiscalizar exclusivamente a atividade econômica privada.",
+          "Definir os currículos de todas as instituições de ensino.",
+          "Apoiar iniciativas de pesquisa e desenvolvimento por meio de programas, editais, bolsas e outros instrumentos."
+        ],
+        answer: 3 // D
+      },
+      {
+        topic: "1. FAPERN e Apoio à Ciência",
+        question: "3. Por que mecanismos públicos de financiamento são importantes para a pesquisa?",
+        options: [
+          "Porque eliminam a necessidade de planejamento científico.",
+          "Porque viabilizam equipes, bolsas, infraestrutura, equipamentos e execução de projetos de pesquisa.",
+          "Porque garantem que toda pesquisa tenha resultados imediatos.",
+          "Porque substituem a avaliação científica dos projetos."
+        ],
+        answer: 1 // B
+      },
+      {
+        topic: "1. FAPERN e Apoio à Ciência",
+        question: "4. Qual é a função do FUNDET no sistema estadual de CT&I?",
+        options: [
+          "Financiar exclusivamente despesas administrativas da FAPERN.",
+          "Substituir o orçamento das universidades em todas as despesas.",
+          "Dar sustentação financeira a ações de desenvolvimento científico, tecnológico e de inovação.",
+          "Financiar somente atividades culturais sem relação com CT&I."
+        ],
+        answer: 2 // C
+      },
+      {
+        topic: "1. FAPERN e Apoio à Ciência",
+        question: "5. Qual é a importância da atuação territorial da FAPERN?",
+        options: [
+          "Interiorizar o fomento e ampliar a participação de instituições e pesquisadores de diferentes regiões do estado.",
+          "Centralizar os recursos e as oportunidades em Natal.",
+          "Substituir as políticas municipais de educação.",
+          "Restringir a pesquisa às instituições com maior infraestrutura."
+        ],
+        answer: 0 // A
+      },
+
+      // 2. A FAPERN e a Ciência no RN
+      {
+        topic: "2. A Ciência no RN",
+        question: "6. Qual compreensão de ciência é coerente com as ações de fomento da FAPERN?",
+        options: [
+          "A ciência é produzida apenas por pesquisadores de grandes universidades.",
+          "A ciência se limita às ciências naturais e experimentais.",
+          "A pesquisa científica deve ocorrer sem diálogo com a sociedade.",
+          "A ciência envolve diferentes instituições, áreas do conhecimento e participantes, incluindo estudantes e professores."
+        ],
+        answer: 3 // D
+      },
+      {
+        topic: "2. A Ciência no RN",
+        question: "7. O que se busca com a interiorização da ciência no RN?",
+        options: [
+          "Criar sistemas científicos isolados em cada município.",
+          "Reduzir desigualdades territoriais e ampliar o acesso à pesquisa e à formação científica.",
+          "Transferir toda a pesquisa universitária para escolas.",
+          "Concentrar investimentos em instituições já consolidadas."
+        ],
+        answer: 1 // B
+      },
+      {
+        topic: "2. A Ciência no RN",
+        question: "8. Como a pesquisa científica pode contribuir para o desenvolvimento do RN?",
+        options: [
+          "Produzindo conhecimento sem relação com demandas sociais.",
+          "Substituindo decisões públicas por opiniões individuais.",
+          "Gerando conhecimento e soluções para desafios sociais, ambientais, econômicos e produtivos do estado.",
+          "Limitando a circulação do conhecimento às universidades."
+        ],
+        answer: 2 // C
+      },
+      {
+        topic: "2. A Ciência no RN",
+        question: "9. Qual é a finalidade da divulgação científica?",
+        options: [
+          "Restringir os resultados da pesquisa aos especialistas.",
+          "Substituir a pesquisa por notícias de opinião.",
+          "Apresentar resultados sem explicar como foram produzidos.",
+          "Tornar conhecimentos, métodos e resultados científicos acessíveis a públicos diversos."
+        ],
+        answer: 3 // D
+      },
+      {
+        topic: "2. A Ciência no RN",
+        question: "10. Por que a articulação entre escolas, universidades, governo e sociedade é relevante para a ciência?",
+        options: [
+          "Porque amplia a cooperação, a circulação do conhecimento e a capacidade de responder a problemas coletivos.",
+          "Porque transfere a responsabilidade da pesquisa exclusivamente às universidades.",
+          "Porque elimina a autonomia das instituições de pesquisa.",
+          "Porque impede a participação de atores não acadêmicos."
+        ],
+        answer: 0 // A
+      },
+
+      // 3. A FAPERN e a Inovação no RN
+      {
+        topic: "3. Inovação no RN",
+        question: "11. O que melhor caracteriza inovação?",
+        options: [
+          "Apenas inventar equipamentos totalmente inéditos.",
+          "Adquirir tecnologia sem incorporá-la a uma atividade.",
+          "Criar ou melhorar produtos, processos e serviços, gerando valor e respostas a necessidades.",
+          "Realizar pesquisa sem possibilidade de aplicação ou circulação."
+        ],
+        answer: 2 // C
+      },
+      {
+        topic: "3. Inovação no RN",
+        question: "12. Por que uma solução desenvolvida por estudantes para reduzir o consumo de água pode ser considerada inovação?",
+        options: [
+          "Porque toda atividade escolar é automaticamente inovadora.",
+          "Porque pode introduzir uma melhoria aplicável a um problema concreto.",
+          "Porque inovação depende exclusivamente de patente.",
+          "Porque só empresas podem desenvolver soluções inovadoras."
+        ],
+        answer: 1 // B
+      },
+      {
+        topic: "3. Inovação no RN",
+        question: "13. Qual definição corresponde melhor a uma startup?",
+        options: [
+          "Qualquer empresa recém-aberta, independentemente de sua proposta.",
+          "Uma instituição pública que financia exclusivamente pesquisa básica.",
+          "Uma empresa que apenas revende equipamentos importados.",
+          "Uma organização em busca de um modelo de negócio inovador, geralmente escalável e sujeito a validação."
+        ],
+        answer: 3 // D
+      },
+      {
+        topic: "3. Inovação no RN",
+        question: "14. Qual é uma finalidade da cooperação entre instituições científicas e setor produtivo?",
+        options: [
+          "Favorecer pesquisa aplicada, desenvolvimento tecnológico e transferência de conhecimentos.",
+          "Subordinar toda pesquisa às demandas imediatas das empresas.",
+          "Impedir a circulação de resultados científicos.",
+          "Eliminar a participação do poder público no ecossistema de inovação."
+        ],
+        answer: 0 // A
+      },
+      {
+        topic: "3. Inovação no RN",
+        question: "15. Como a inovação pode contribuir para o desenvolvimento territorial?",
+        options: [
+          "Apenas atraindo empresas de tecnologia de outros estados.",
+          "Substituindo políticas sociais por aplicativos.",
+          "Desenvolvendo soluções relacionadas às necessidades, aos recursos e às vocações de cada território.",
+          "Concentrando a pesquisa em setores sem relação com a economia local."
+        ],
+        answer: 2 // C
+      },
+
+      // 4. A FAPERN e a Tecnologia no RN
+      {
+        topic: "4. Tecnologia no RN",
+        question: "16. Qual alternativa apresenta uma compreensão ampla de tecnologia?",
+        options: [
+          "Somente equipamentos digitais e computadores.",
+          "Conhecimentos, técnicas, processos e ferramentas usados para resolver problemas e realizar atividades.",
+          "Apenas produtos comercializados por empresas.",
+          "Somente máquinas utilizadas em indústrias."
+        ],
+        answer: 1 // B
+      },
+      {
+        topic: "4. Tecnologia no RN",
+        question: "17. Como ciência e tecnologia se relacionam?",
+        options: [
+          "A pesquisa pode gerar tecnologias, e novas tecnologias também podem ampliar as possibilidades de pesquisa.",
+          "A tecnologia é apenas aplicação automática de descobertas científicas.",
+          "São campos sem pontos de contato.",
+          "A tecnologia elimina a necessidade de investigação científica."
+        ],
+        answer: 0 // A
+      },
+      {
+        topic: "4. Tecnologia no RN",
+        question: "18. Por que tecnologias adaptadas às atividades produtivas locais são importantes?",
+        options: [
+          "Porque devem ser iguais em todos os territórios.",
+          "Porque dispensam conhecimento técnico e científico.",
+          "Porque tornam desnecessária a participação dos produtores.",
+          "Porque podem aumentar a eficiência e responder a condições e necessidades específicas de cada região."
+        ],
+        answer: 3 // D
+      },
+      {
+        topic: "4. Tecnologia no RN",
+        question: "19. O que é transferência de tecnologia?",
+        options: [
+          "A simples compra de qualquer equipamento.",
+          "A divulgação de uma pesquisa sem possibilidade de aplicação.",
+          "O processo de compartilhar conhecimentos e soluções para que possam ser utilizados ou desenvolvidos por outros atores.",
+          "A substituição da pesquisa por atividades comerciais."
+        ],
+        answer: 2 // C
+      },
+      {
+        topic: "4. Tecnologia no RN",
+        question: "20. Como o desenvolvimento tecnológico pode apoiar a sustentabilidade?",
+        options: [
+          "Aumentando a extração de recursos naturais sem monitoramento.",
+          "Criando ferramentas e processos que reduzam impactos e melhorem o uso de recursos naturais.",
+          "Substituindo políticas ambientais por soluções individuais.",
+          "Evitando pesquisas sobre mudanças ambientais."
+        ],
+        answer: 1 // B
+      },
+
+      // 5. A FAPERN e seus programas estratégicos
+      {
+        topic: "5. Programas Estratégicos",
+        question: "21. O que caracteriza um programa estratégico da FAPERN?",
+        options: [
+          "Uma ação isolada sem metas ou articulação institucional.",
+          "Uma atividade exclusivamente de comunicação institucional.",
+          "Um mecanismo de financiamento sem relação com políticas públicas.",
+          "Um conjunto planejado de ações e metas para enfrentar desafios prioritários de CT&I no estado."
+        ],
+        answer: 3 // D
+      },
+      {
+        topic: "5. Programas Estratégicos",
+        question: "22. Qual programa estratégico tem foco no fortalecimento de ambientes promotores de inovação e em diferentes eixos de CT&I?",
+        options: [
+          "PROINOVA/RN.",
+          "PROREG/RN.",
+          "PROPIN.",
+          "FUNDET."
+        ],
+        answer: 0 // A
+      },
+      {
+        topic: "5. Programas Estratégicos",
+        question: "23. Qual programa está voltado ao desenvolvimento científico e tecnológico regional e à redução das desigualdades territoriais?",
+        options: [
+          "PROINOVA/RN.",
+          "PROPIN.",
+          "PROREG/RN.",
+          "FUNDET."
+        ],
+        answer: 2 // C
+      },
+      {
+        topic: "5. Programas Estratégicos",
+        question: "24. Qual programa estratégico busca apoiar projetos de CT&I para modernizar a gestão pública e melhorar os serviços públicos estaduais?",
+        options: [
+          "PROREG/RN.",
+          "PROPIN.",
+          "PROINOVA/RN.",
+          "Mais Cultura Científica."
+        ],
+        answer: 1 // B
+      },
+      {
+        topic: "5. Programas Estratégicos",
+        question: "25. Por que a FAPERN estrutura sua atuação em programas estratégicos distintos?",
+        options: [
+          "Para organizar objetivos, instrumentos e metas de acordo com diferentes desafios e públicos de CT&I.",
+          "Para separar ciência, tecnologia e inovação sem cooperação.",
+          "Para limitar o financiamento a uma única área.",
+          "Para substituir políticas nacionais por ações isoladas."
+        ],
+        answer: 0 // A
+      },
+
+      // 6. Mais Cultura Científica no RN e FECITERN
+      {
+        topic: "6. Cultura Científica e FECITERN",
+        question: "26. Qual é o objetivo geral do Programa Mais Cultura Científica no RN?",
+        options: [
+          "Concentrar atividades científicas em instituições de ensino superior.",
+          "Substituir o currículo escolar por atividades extracurriculares.",
+          "Financiar exclusivamente pesquisas de pós-graduação.",
+          "Desenvolver a cultura científica na educação básica nos dez territórios da cidadania do RN por meio de ações de CT&I."
+        ],
+        answer: 3 // D
+      },
+      {
+        topic: "6. Cultura Científica e FECITERN",
+        question: "27. Qual ato instituiu o Programa Mais Cultura Científica no RN?",
+        options: [
+          "Edital nº 19/2025.",
+          "Lei estadual de criação da FECITERN.",
+          "Resolução nº 10-FAPERN, de 24 de junho de 2025.",
+          "Resolução do Conselho Estadual de Educação de 2024."
+        ],
+        answer: 2 // C
+      },
+      {
+        topic: "6. Cultura Científica e FECITERN",
+        question: "28. Qual perspectiva de participação está de acordo com o Programa Mais Cultura Científica?",
+        options: [
+          "A ciência escolar deve ser conduzida exclusivamente por especialistas externos.",
+          "Estudantes, professores e pesquisadores de ICTI’s participam de processos de investigação, formação e divulgação científica.",
+          "A participação estudantil deve se limitar a assistir palestras.",
+          "As escolas devem atuar sem articulação com instituições científicas."
+        ],
+        answer: 1 // B
+      },
+      {
+        topic: "6. Cultura Científica e FECITERN",
+        question: "29. Qual foi a previsão da Meta 4 do Edital nº 19/2025?",
+        options: [
+          "Fomentar dez feiras territoriais, uma em cada Território da Cidadania.",
+          "Realizar uma única feira estadual.",
+          "Realizar cinco feiras, uma por região geográfica.",
+          "Realizar onze feiras, uma em cada município-sede de polo."
+        ],
+        answer: 0 // A
+      },
+      {
+        topic: "6. Cultura Científica e FECITERN",
+        question: "30. Qual é o papel da FECITERN no conjunto das ações de popularização da ciência?",
+        options: [
+          "Selecionar apenas pesquisas acadêmicas de pós-graduação.",
+          "Substituir todas as feiras escolares e territoriais.",
+          "Restringir a apresentação de projetos às escolas da capital.",
+          "Dar visibilidade à produção científica escolar e promover a troca de conhecimentos entre estudantes, professores e instituições."
+        ],
+        answer: 3 // D
+      }
+    ];
+
+    const topics = ["Todos (30)", ...new Set(allQuestions.map(q => q.topic))];
+
+    let selectedTopic = "Todos (30)";
+    let activeQuestions = [...allQuestions];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    const moduleBarEl = document.getElementById("module-bar");
+    const topicBadgeEl = document.getElementById("topic-badge");
+    const counterEl = document.getElementById("question-counter");
+    const questionTextEl = document.getElementById("question-text");
+    const optionsContainerEl = document.getElementById("options-container");
+    const nextBtnEl = document.getElementById("next-btn");
+    const feedbackEl = document.getElementById("feedback");
+    const progressBarEl = document.getElementById("progress-bar");
+    const scoreLiveEl = document.getElementById("score-live");
+    const quizAreaEl = document.getElementById("quiz-area");
+    const resultScreenEl = document.getElementById("result-screen");
+    const scoreTextEl = document.getElementById("score-text");
+
+    function renderModuleButtons() {
+      moduleBarEl.innerHTML = "";
+      topics.forEach(topic => {
+        const btn = document.createElement("button");
+        btn.className = "module-btn" + (topic === selectedTopic ? " active" : "");
+        btn.textContent = topic;
+        btn.onclick = () => selectTopic(topic);
+        moduleBarEl.appendChild(btn);
+      });
+    }
+
+    function selectTopic(topic) {
+      selectedTopic = topic;
+      activeQuestions = topic === "Todos (30)"
+        ? [...allQuestions]
+        : allQuestions.filter(q => q.topic === topic);
+      currentQuestionIndex = 0;
+      score = 0;
+      resultScreenEl.style.display = "none";
+      quizAreaEl.style.display = "block";
+      renderModuleButtons();
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      feedbackEl.className = "feedback-box";
+      feedbackEl.textContent = "";
+      nextBtnEl.style.display = "none";
+
+      const current = activeQuestions[currentQuestionIndex];
+      topicBadgeEl.textContent = current.topic;
+      counterEl.textContent = `Pergunta ${currentQuestionIndex + 1} de ${activeQuestions.length}`;
+      questionTextEl.textContent = current.question.replace(/^\d+\.\s*/, "");
+      scoreLiveEl.textContent = `Pontos: ${score}`;
+      optionsContainerEl.innerHTML = "";
+
+      const progress = (currentQuestionIndex / activeQuestions.length) * 100;
+      progressBarEl.style.width = `${progress}%`;
+
+      const labels = ["A", "B", "C", "D"];
+
+      current.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${labels[index]}) ${option.trim()}`;
+        btn.onclick = () => selectOption(index);
+        optionsContainerEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const current = activeQuestions[currentQuestionIndex];
+      const buttons = optionsContainerEl.querySelectorAll(".option-btn");
+
+      buttons.forEach((btn, index) => {
+        btn.disabled = true;
+        if (index === current.answer) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (selectedIndex === current.answer) {
+        score++;
+        scoreLiveEl.textContent = `Pontos: ${score}`;
+        feedbackEl.textContent = "Muito bem! Você marcou a alternativa correta.";
+        feedbackEl.className = "feedback-box correct";
+      } else {
+        buttons[selectedIndex].classList.add("wrong");
+        feedbackEl.textContent = "Quase! A alternativa destacada em verde é a correta.";
+        feedbackEl.className = "feedback-box wrong";
+      }
+
+      nextBtnEl.style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < activeQuestions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      progressBarEl.style.width = "100%";
+      quizAreaEl.style.display = "none";
+      resultScreenEl.style.display = "block";
+      scoreTextEl.textContent = `${score} de ${activeQuestions.length} acertos!`;
+    }
+
+    function restartQuiz() {
+      selectTopic(selectedTopic);
+    }
+
+    renderModuleButtons();
+    loadQuestion();
+  </script>
+</body>
+</html>
