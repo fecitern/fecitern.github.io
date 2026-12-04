@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiz FAPERN - Ensino Médio | Questionário Ajustado</title>
+  <title>Quiz FAPERN - Ensino Médio | Questionário Avançado II</title>
   <style>
     * {
       box-sizing: border-box;
@@ -25,7 +25,7 @@
     .quiz-card {
       background: #ffffff;
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       padding: 24px;
       border-radius: 18px;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
@@ -111,7 +111,7 @@
     }
 
     .question-title {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 600;
       margin-bottom: 16px;
       line-height: 1.45;
@@ -130,8 +130,8 @@
       border: 2px solid #cbd5e1;
       padding: 13px 15px;
       border-radius: 12px;
-      font-size: 0.95rem;
-      line-height: 1.35;
+      font-size: 0.94rem;
+      line-height: 1.4;
       color: #1e293b;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -261,7 +261,7 @@
           <span class="badge" id="topic-badge">Tema</span>
           <span class="counter" id="question-counter">Pergunta 1 de 30</span>
         </div>
-        <h1>FAPERN — Ensino Médio (Questionário Ajustado)</h1>
+        <h1>FAPERN — Ensino Médio (Questionário Avançado II)</h1>
       </div>
 
       <div class="module-bar" id="module-bar"></div>
@@ -284,7 +284,7 @@
 
     <div class="result-screen" id="result-screen">
       <h2>Parabéns por concluir!</h2>
-      <p>Você concluiu o questionário ajustado para o Ensino Médio sobre a FAPERN, ciência, tecnologia, inovação e políticas públicas no RN.</p>
+      <p>Você concluiu o questionário avançado para o Ensino Médio sobre a FAPERN, ciência, tecnologia, inovação e políticas públicas no RN.</p>
       <div class="result-score" id="score-text"></div>
       <button class="restart-btn" onclick="restartQuiz()">Jogar Novamente</button>
     </div>
@@ -295,56 +295,56 @@
       // 1. A FAPERN: quem é, o que faz e como apoia a ciência
       {
         topic: "1. FAPERN e Apoio à Ciência",
-        question: "1. Qual alternativa resume melhor a missão da FAPERN?",
+        question: "1. Considerando o papel institucional da FAPERN no Rio Grande do Norte, qual síntese expressa com maior precisão sua missão?",
         options: [
-          "Fomentar a ciência, a tecnologia e a inovação como parte do desenvolvimento social, econômico e ambiental do estado.",
-          "Coordenar a execução direta de toda a pesquisa financiada no estado.",
-          "Regular a comercialização de produtos tecnológicos e patentes no RN.",
-          "Substituir instituições de ensino e pesquisa na execução de suas atividades finalísticas."
+          "Impulsionar ciência, tecnologia e inovação articuladas ao desenvolvimento social, econômico e ambiental potiguar.",
+          "Executar diretamente todas as investigações científicas financiadas com recursos públicos estaduais.",
+          "Regular o registro comercial de patentes e controlar preços de produtos tecnológicos no estado.",
+          "Assumir as atividades de ensino e pesquisa em substituição às instituições acadêmicas locais."
         ],
         answer: 0 // A
       },
       {
         topic: "1. FAPERN e Apoio à Ciência",
-        question: "2. O que caracteriza a função de fomento exercida pela FAPERN?",
+        question: "2. Na governança da CT&I estadual, o que distingue de fato a função de fomento exercida pela FAPERN?",
         options: [
-          "Executar diretamente toda a pesquisa financiada.",
-          "Fiscalizar exclusivamente a atividade econômica privada.",
-          "Definir os currículos de todas as instituições de ensino.",
-          "Apoiar iniciativas de pesquisa e desenvolvimento por meio de programas, editais, bolsas e outros instrumentos."
+          "Centralizar internamente a execução operacional de todos os experimentos científicos do estado.",
+          "Fiscalizar de forma exclusiva a conformidade contábil e tributária de empresas privadas.",
+          "Padronizar os projetos pedagógicos e os currículos escolares de toda a rede de ensino.",
+          "Viabilizar iniciativas de pesquisa e desenvolvimento por meio de editais, bolsas, programas e apoios."
         ],
         answer: 3 // D
       },
       {
         topic: "1. FAPERN e Apoio à Ciência",
-        question: "3. Por que mecanismos públicos de financiamento são importantes para a pesquisa?",
+        question: "3. Sob a perspectiva da organização de um projeto científico, por que o fomento público é determinante?",
         options: [
-          "Porque eliminam a necessidade de planejamento científico.",
-          "Porque viabilizam equipes, bolsas, infraestrutura, equipamentos e execução de projetos de pesquisa.",
-          "Porque garantem que toda pesquisa tenha resultados imediatos.",
-          "Porque substituem a avaliação científica dos projetos."
+          "Porque dispensa etapas prévias de desenho metodológico e planejamento de pesquisa.",
+          "Porque sustenta equipes, bolsas, infraestrutura, insumos e execução contínua das investigações.",
+          "Porque assegura retorno comercial imediato e previsibilidade de lucro para cada estudo.",
+          "Porque substitui a análise técnica e a avaliação por pares das propostas submetidas."
         ],
         answer: 1 // B
       },
       {
         topic: "1. FAPERN e Apoio à Ciência",
-        question: "4. Qual é a função do FUNDET no sistema estadual de CT&I?",
+        question: "4. Qual é o papel estrutural do FUNDET no arranjo de ciência, tecnologia e inovação do Rio Grande do Norte?",
         options: [
-          "Financiar exclusivamente despesas administrativas da FAPERN.",
-          "Substituir o orçamento das universidades em todas as despesas.",
-          "Dar sustentação financeira a ações de desenvolvimento científico, tecnológico e de inovação.",
-          "Financiar somente atividades culturais sem relação com CT&I."
+          "Custear exclusivamente gastos rotineiros de manutenção predial e folha administrativa.",
+          "Cobrir integralmente o orçamento regular das universidades em todas as suas despesas.",
+          "Assegurar lastro financeiro a ações de desenvolvimento científico, tecnológico e inovador.",
+          "Financiar apenas iniciativas artísticas e culturais sem vínculo com ciência ou tecnologia."
         ],
         answer: 2 // C
       },
       {
         topic: "1. FAPERN e Apoio à Ciência",
-        question: "5. Qual é a importância da atuação territorial da FAPERN?",
+        question: "5. Ao planejar sua presença no estado, qual efeito estratégico se espera da atuação territorial da FAPERN?",
         options: [
-          "Interiorizar o fomento e ampliar a participação de instituições e pesquisadores de diferentes regiões do estado.",
-          "Centralizar os recursos e as oportunidades em Natal.",
-          "Substituir as políticas municipais de educação.",
-          "Restringir a pesquisa às instituições com maior infraestrutura."
+          "Interiorizar o fomento e expandir oportunidades para instituições e pesquisadores regionais.",
+          "Concentrar recursos, chamadas e infraestruturas de apoio exclusivamente na região de Natal.",
+          "Assumir atribuições de gestão escolar que competem às secretarias municipais de educação.",
+          "Limitar o acesso aos editais apenas às unidades que já possuem estrutura consolidada."
         ],
         answer: 0 // A
       },
@@ -352,56 +352,56 @@
       // 2. A FAPERN e a Ciência no RN
       {
         topic: "2. A Ciência no RN",
-        question: "6. Qual compreensão de ciência é coerente com as ações de fomento da FAPERN?",
+        question: "6. Qual concepção de atividade científica alinha-se às diretrizes de fomento da FAPERN no estado?",
         options: [
-          "A ciência é produzida apenas por pesquisadores de grandes universidades.",
-          "A ciência se limita às ciências naturais e experimentais.",
-          "A pesquisa científica deve ocorrer sem diálogo com a sociedade.",
-          "A ciência envolve diferentes instituições, áreas do conhecimento e participantes, incluindo estudantes e professores."
+          "A produção científica ocorre apenas em grandes centros universitários já consolidados.",
+          "A ciência se restringe às disciplinas experimentais e às ciências da natureza.",
+          "A investigação acadêmica deve manter-se isolada das demandas e debates da sociedade.",
+          "A ciência envolve múltiplos atores, áreas e instituições, incluindo docentes e estudantes."
         ],
         answer: 3 // D
       },
       {
         topic: "2. A Ciência no RN",
-        question: "7. O que se busca com a interiorização da ciência no RN?",
+        question: "7. Quais objetivos orientam as políticas de interiorização da ciência no Rio Grande do Norte?",
         options: [
-          "Criar sistemas científicos isolados em cada município.",
-          "Reduzir desigualdades territoriais e ampliar o acesso à pesquisa e à formação científica.",
-          "Transferir toda a pesquisa universitária para escolas.",
-          "Concentrar investimentos em instituições já consolidadas."
+          "Fragmentar a pesquisa em sistemas isolados sem comunicação entre os municípios.",
+          "Atenuar assimetrias regionais e democratizar o acesso à investigação e à formação científica.",
+          "Transferir integralmente a pesquisa de pós-graduação das universidades para as escolas.",
+          "Direcionar os investimentos prioritários aos polos que já concentram maior capacidade."
         ],
         answer: 1 // B
       },
       {
         topic: "2. A Ciência no RN",
-        question: "8. Como a pesquisa científica pode contribuir para o desenvolvimento do RN?",
+        question: "8. De que maneira a pesquisa científica pode gerar impacto concreto no desenvolvimento do RN?",
         options: [
-          "Produzindo conhecimento sem relação com demandas sociais.",
-          "Substituindo decisões públicas por opiniões individuais.",
-          "Gerando conhecimento e soluções para desafios sociais, ambientais, econômicos e produtivos do estado.",
-          "Limitando a circulação do conhecimento às universidades."
+          "Produzindo dados teóricos desconectados de questões concretas da vida coletiva.",
+          "Substituindo critérios técnicos e evidências públicas por preferências individuais.",
+          "Produzindo saberes e soluções para problemas sociais, ambientais, econômicos e produtivos.",
+          "Restringindo o debate dos resultados aos círculos fechados da comunidade acadêmica."
         ],
         answer: 2 // C
       },
       {
         topic: "2. A Ciência no RN",
-        question: "9. Qual é a finalidade da divulgação científica?",
+        question: "9. Além de noticiar descobertas, qual propósito central define a divulgação científica?",
         options: [
-          "Restringir os resultados da pesquisa aos especialistas.",
-          "Substituir a pesquisa por notícias de opinião.",
-          "Apresentar resultados sem explicar como foram produzidos.",
-          "Tornar conhecimentos, métodos e resultados científicos acessíveis a públicos diversos."
+          "Traduzir achados em jargão técnico para restringir a leitura a especialistas da área.",
+          "Substituir o rigor da investigação científica por comentários de opinião pessoal.",
+          "Exibir conclusões finais sem explicitar os caminhos e critérios usados para obtê-las.",
+          "Ampliar o acesso de diferentes públicos a conceitos, métodos e resultados da ciência."
         ],
         answer: 3 // D
       },
       {
         topic: "2. A Ciência no RN",
-        question: "10. Por que a articulação entre escolas, universidades, governo e sociedade é relevante para a ciência?",
+        question: "10. Por que a integração entre escolas, universidades, poder público e sociedade fortalece a ciência?",
         options: [
-          "Porque amplia a cooperação, a circulação do conhecimento e a capacidade de responder a problemas coletivos.",
-          "Porque transfere a responsabilidade da pesquisa exclusivamente às universidades.",
-          "Porque elimina a autonomia das instituições de pesquisa.",
-          "Porque impede a participação de atores não acadêmicos."
+          "Porque estimula parcerias, faz circular saberes e amplia respostas a desafios coletivos.",
+          "Porque concentra de modo exclusivo nas universidades a responsabilidade pela pesquisa.",
+          "Porque submete a autonomia científica das instituições a interesses de curto prazo.",
+          "Porque impede que grupos não acadêmicos contribuam com problemas e experiências."
         ],
         answer: 0 // A
       },
@@ -409,56 +409,56 @@
       // 3. A FAPERN e a Inovação no RN
       {
         topic: "3. Inovação no RN",
-        question: "11. O que melhor caracteriza inovação?",
+        question: "11. Para diferenciar inovação de outras etapas do processo de CT&I, o que é mais determinante?",
         options: [
-          "Apenas inventar equipamentos totalmente inéditos.",
-          "Adquirir tecnologia sem incorporá-la a uma atividade.",
-          "Criar ou melhorar produtos, processos e serviços, gerando valor e respostas a necessidades.",
-          "Realizar pesquisa sem possibilidade de aplicação ou circulação."
+          "Conceber um artefato inédito no papel, mesmo sem uso ou inserção prática.",
+          "Comprar uma máquina ou software sem alterar rotinas, processos ou entregas.",
+          "Introduzir ou aprimorar bens, processos e serviços, gerando valor e soluções efetivas.",
+          "Conduzir estudos exploratórios sem perspectiva de aplicação ou circulação social."
         ],
         answer: 2 // C
       },
       {
         topic: "3. Inovação no RN",
-        question: "12. Por que uma solução desenvolvida por estudantes para reduzir o consumo de água pode ser considerada inovação?",
+        question: "12. Em que condição um projeto estudantil de economia de água pode ser caracterizado como inovação?",
         options: [
-          "Porque toda atividade escolar é automaticamente inovadora.",
-          "Porque pode introduzir uma melhoria aplicável a um problema concreto.",
-          "Porque inovação depende exclusivamente de patente.",
-          "Porque só empresas podem desenvolver soluções inovadoras."
+          "Pelo simples fato de ter surgido em ambiente escolar ou de feira estudantil.",
+          "Quando propõe uma mudança viável que melhora o enfrentamento de um problema real.",
+          "Apenas se houver depósito formal de patente junto aos órgãos competentes.",
+          "Somente se for desenvolvido por empresas formalizadas com fins lucrativos."
         ],
         answer: 1 // B
       },
       {
         topic: "3. Inovação no RN",
-        question: "13. Qual definição corresponde melhor a uma startup?",
+        question: "13. Entre as descrições abaixo, qual retrata com maior rigor o conceito de startup?",
         options: [
-          "Qualquer empresa recém-aberta, independentemente de sua proposta.",
-          "Uma instituição pública que financia exclusivamente pesquisa básica.",
-          "Uma empresa que apenas revende equipamentos importados.",
-          "Uma organização em busca de um modelo de negócio inovador, geralmente escalável e sujeito a validação."
+          "Qualquer empreendimento aberto recentemente, independentemente do modelo adotado.",
+          "Um órgão público encarregado de financiar exclusivamente pesquisa científica básica.",
+          "Uma firma comercial dedicada apenas à revenda de insumos e equipamentos importados.",
+          "Iniciativa que busca modelo de negócio inovador, geralmente escalável e validável."
         ],
         answer: 3 // D
       },
       {
         topic: "3. Inovação no RN",
-        question: "14. Qual é uma finalidade da cooperação entre instituições científicas e setor produtivo?",
+        question: "14. Qual benefício se busca ao aproximar instituições de pesquisa e setor produtivo?",
         options: [
-          "Favorecer pesquisa aplicada, desenvolvimento tecnológico e transferência de conhecimentos.",
-          "Subordinar toda pesquisa às demandas imediatas das empresas.",
-          "Impedir a circulação de resultados científicos.",
-          "Eliminar a participação do poder público no ecossistema de inovação."
+          "Estimular pesquisa aplicada, avanço tecnológico e transferência de conhecimento.",
+          "Subordinar toda a agenda de pesquisa às urgências comerciais imediatas do mercado.",
+          "Bloquear a difusão pública de resultados gerados com apoio institucional.",
+          "Afastar o setor público das decisões e incentivos do ecossistema de inovação."
         ],
         answer: 0 // A
       },
       {
         topic: "3. Inovação no RN",
-        question: "15. Como a inovação pode contribuir para o desenvolvimento territorial?",
+        question: "15. Como a inovação pode favorecer o desenvolvimento equilibrado dos diferentes territórios do RN?",
         options: [
-          "Apenas atraindo empresas de tecnologia de outros estados.",
-          "Substituindo políticas sociais por aplicativos.",
-          "Desenvolvendo soluções relacionadas às necessidades, aos recursos e às vocações de cada território.",
-          "Concentrando a pesquisa em setores sem relação com a economia local."
+          "Apostando unicamente na chegada de empresas de fora sem diálogo com o local.",
+          "Substituindo políticas públicas essenciais por soluções digitais isoladas.",
+          "Construindo respostas alinhadas às demandas, aos recursos e às vocações locais.",
+          "Direcionando esforços a setores desconectados da base econômica regional."
         ],
         answer: 2 // C
       },
@@ -466,56 +466,56 @@
       // 4. A FAPERN e a Tecnologia no RN
       {
         topic: "4. Tecnologia no RN",
-        question: "16. Qual alternativa apresenta uma compreensão ampla de tecnologia?",
+        question: "16. Qual definição contempla a amplitude do conceito de tecnologia além do senso comum?",
         options: [
-          "Somente equipamentos digitais e computadores.",
-          "Conhecimentos, técnicas, processos e ferramentas usados para resolver problemas e realizar atividades.",
-          "Apenas produtos comercializados por empresas.",
-          "Somente máquinas utilizadas em indústrias."
+          "Apenas dispositivos eletrônicos, redes de dados e sistemas computacionais.",
+          "Saberes, técnicas, métodos e instrumentos empregados para resolver problemas e agir.",
+          "Somente mercadorias industrializadas colocadas à venda no mercado de consumo.",
+          "Apenas equipamentos pesados operados em grandes plantas industriais."
         ],
         answer: 1 // B
       },
       {
         topic: "4. Tecnologia no RN",
-        question: "17. Como ciência e tecnologia se relacionam?",
+        question: "17. Como se configura a relação dinâmica entre ciência e tecnologia na prática contemporânea?",
         options: [
-          "A pesquisa pode gerar tecnologias, e novas tecnologias também podem ampliar as possibilidades de pesquisa.",
-          "A tecnologia é apenas aplicação automática de descobertas científicas.",
-          "São campos sem pontos de contato.",
-          "A tecnologia elimina a necessidade de investigação científica."
+          "A pesquisa pode originar tecnologias, e novas tecnologias ampliam o que se pode investigar.",
+          "A tecnologia surge apenas como aplicação automática e linear de teorias científicas.",
+          "Tratam-se de esferas independentes que não influenciam uma à outra.",
+          "O avanço tecnológico torna dispensável o esforço de investigação científica."
         ],
         answer: 0 // A
       },
       {
         topic: "4. Tecnologia no RN",
-        question: "18. Por que tecnologias adaptadas às atividades produtivas locais são importantes?",
+        question: "18. Por que adequar soluções tecnológicas às realidades produtivas locais faz diferença?",
         options: [
-          "Porque devem ser iguais em todos os territórios.",
-          "Porque dispensam conhecimento técnico e científico.",
-          "Porque tornam desnecessária a participação dos produtores.",
-          "Porque podem aumentar a eficiência e responder a condições e necessidades específicas de cada região."
+          "Porque a padronização idêntica em qualquer lugar dispensa ajustes contextuais.",
+          "Porque soluções bem adaptadas dispensam base técnica ou acompanhamento científico.",
+          "Porque tornam prescindível o saber prático de quem trabalha na atividade.",
+          "Porque elevam a eficiência e atendem a condições e limites próprios de cada região."
         ],
         answer: 3 // D
       },
       {
         topic: "4. Tecnologia no RN",
-        question: "19. O que é transferência de tecnologia?",
+        question: "19. O que define propriamente um processo de transferência de tecnologia?",
         options: [
-          "A simples compra de qualquer equipamento.",
-          "A divulgação de uma pesquisa sem possibilidade de aplicação.",
-          "O processo de compartilhar conhecimentos e soluções para que possam ser utilizados ou desenvolvidos por outros atores.",
-          "A substituição da pesquisa por atividades comerciais."
+          "A aquisição comercial de um bem sem repasse de domínio técnico ou capacitação.",
+          "A publicação de um artigo acadêmico sem condições ou meios de aplicação prática.",
+          "A circulação de conhecimentos e soluções para uso ou aperfeiçoamento por outros atores.",
+          "A substituição das atividades de pesquisa por operações puramente mercantis."
         ],
         answer: 2 // C
       },
       {
         topic: "4. Tecnologia no RN",
-        question: "20. Como o desenvolvimento tecnológico pode apoiar a sustentabilidade?",
+        question: "20. De que forma o avanço tecnológico pode contribuir para metas de sustentabilidade?",
         options: [
-          "Aumentando a extração de recursos naturais sem monitoramento.",
-          "Criando ferramentas e processos que reduzam impactos e melhorem o uso de recursos naturais.",
-          "Substituindo políticas ambientais por soluções individuais.",
-          "Evitando pesquisas sobre mudanças ambientais."
+          "Ampliando a exploração de recursos naturais sem critérios de monitoramento.",
+          "Desenvolvendo técnicas e processos que reduzem impactos e otimizam recursos.",
+          "Substituindo normas e políticas ambientais por iniciativas individuais isoladas.",
+          "Evitando estudos voltados às transformações e pressões sobre o ambiente."
         ],
         answer: 1 // B
       },
@@ -523,18 +523,18 @@
       // 5. A FAPERN e seus programas estratégicos
       {
         topic: "5. Programas Estratégicos",
-        question: "21. O que caracteriza um programa estratégico da FAPERN?",
+        question: "21. O que diferencia um programa estratégico da FAPERN de uma iniciativa pontual?",
         options: [
-          "Uma ação isolada sem metas ou articulação institucional.",
-          "Uma atividade exclusivamente de comunicação institucional.",
-          "Um mecanismo de financiamento sem relação com políticas públicas.",
-          "Um conjunto planejado de ações e metas para enfrentar desafios prioritários de CT&I no estado."
+          "A atuação avulsa, sem metas definidas ou coordenação com outras instituições.",
+          "A realização de campanhas voltadas apenas à divulgação da marca institucional.",
+          "A concessão de apoios financeiros desconectados das prioridades da política pública.",
+          "A articulação planejada de ações e metas para enfrentar desafios prioritários de CT&I."
         ],
         answer: 3 // D
       },
       {
         topic: "5. Programas Estratégicos",
-        question: "22. Qual programa estratégico tem foco no fortalecimento de ambientes promotores de inovação e em diferentes eixos de CT&I?",
+        question: "22. Qual programa estratégico foca no fortalecimento de ambientes de inovação e eixos de CT&I?",
         options: [
           "PROINOVA/RN.",
           "PROREG/RN.",
@@ -545,7 +545,7 @@
       },
       {
         topic: "5. Programas Estratégicos",
-        question: "23. Qual programa está voltado ao desenvolvimento científico e tecnológico regional e à redução das desigualdades territoriais?",
+        question: "23. Qual programa prioriza o avanço científico e tecnológico regional e a redução de desigualdades?",
         options: [
           "PROINOVA/RN.",
           "PROREG/RN.",
@@ -556,7 +556,7 @@
       },
       {
         topic: "5. Programas Estratégicos",
-        question: "24. Qual programa estratégico busca apoiar projetos de CT&I para modernizar a gestão pública e melhorar os serviços públicos estaduais?",
+        question: "24. Qual programa apoia projetos de CT&I voltados à modernização da gestão e dos serviços públicos?",
         options: [
           "PROREG/RN.",
           "PROINOVA/RN.",
@@ -567,12 +567,12 @@
       },
       {
         topic: "5. Programas Estratégicos",
-        question: "25. Por que a FAPERN estrutura sua atuação em programas estratégicos distintos?",
+        question: "25. Qual é a razão de organizar a atuação da FAPERN em diferentes programas estratégicos?",
         options: [
-          "Para organizar objetivos, instrumentos e metas de acordo com diferentes desafios e públicos de CT&I.",
-          "Para separar ciência, tecnologia e inovação sem cooperação.",
-          "Para limitar o financiamento a uma única área.",
-          "Para substituir políticas nacionais por ações isoladas."
+          "Alinhar objetivos, instrumentos e metas a distintos desafios e públicos de CT&I.",
+          "Isolar ciência, tecnologia e inovação em compartimentos sem diálogo entre si.",
+          "Restringir o fomento estadual a uma única área do conhecimento ou setor.",
+          "Desconsiderar políticas nacionais em favor de medidas locais desconexas."
         ],
         answer: 0 // A
       },
@@ -580,18 +580,18 @@
       // 6. Mais Cultura Científica no RN e FECITERN
       {
         topic: "6. Cultura Científica e FECITERN",
-        question: "26. Qual é o objetivo geral do Programa Mais Cultura Científica no RN?",
+        question: "26. Qual objetivo central orienta o Programa Mais Cultura Científica no Rio Grande do Norte?",
         options: [
-          "Concentrar atividades científicas em instituições de ensino superior.",
-          "Substituir o currículo escolar por atividades extracurriculares.",
-          "Financiar exclusivamente pesquisas de pós-graduação.",
-          "Desenvolver a cultura científica na educação básica nos dez territórios da cidadania do RN por meio de ações de CT&I."
+          "Concentrar as práticas e espaços de iniciação científica apenas no ensino superior.",
+          "Substituir os componentes curriculares obrigatórios por atividades complementares.",
+          "Destinar recursos prioritariamente a projetos de pesquisa stricto sensu e pós-graduação.",
+          "Fortalecer a cultura científica na educação básica nos dez territórios da cidadania."
         ],
         answer: 3 // D
       },
       {
         topic: "6. Cultura Científica e FECITERN",
-        question: "27. Qual ato instituiu o Programa Mais Cultura Científica no RN?",
+        question: "27. Qual instrumento normativo instituiu o Programa Mais Cultura Científica no RN?",
         options: [
           "Edital nº 19/2025.",
           "Lei estadual de criação da FECITERN.",
@@ -602,34 +602,34 @@
       },
       {
         topic: "6. Cultura Científica e FECITERN",
-        question: "28. Qual perspectiva de participação está de acordo com o Programa Mais Cultura Científica?",
+        question: "28. Como deve se dar o protagonismo e a cooperação no Programa Mais Cultura Científica?",
         options: [
-          "A ciência escolar deve ser conduzida exclusivamente por especialistas externos.",
-          "Estudantes, professores e pesquisadores de ICTI’s participam de processos de investigação, formação e divulgação científica.",
-          "A participação estudantil deve se limitar a assistir palestras.",
-          "As escolas devem atuar sem articulação com instituições científicas."
+          "Com a condução das atividades escolares feita apenas por convidados externos.",
+          "Com estudantes, docentes e pesquisadores de ICTI's integrados na investigação e difusão.",
+          "Com a participação discente restrita à escuta passiva em palestras expositivas.",
+          "Com as escolas atuando de forma isolada, sem vínculo com instituições científicas."
         ],
         answer: 1 // B
       },
       {
         topic: "6. Cultura Científica e FECITERN",
-        question: "29. Qual foi a previsão da Meta 4 do Edital nº 19/2025?",
+        question: "29. O que estabeleceu a Meta 4 do Edital nº 19/2025 no âmbito da organização territorial?",
         options: [
           "Fomentar dez feiras territoriais, uma em cada Território da Cidadania.",
-          "Realizar uma única feira estadual.",
-          "Realizar cinco feiras, uma por região geográfica.",
-          "Realizar onze feiras, uma em cada município-sede de polo."
+          "Promover uma única feira estadual centralizada em um polo único.",
+          "Realizar cinco feiras regionais, distribuídas segundo divisões geográficas.",
+          "Organizar onze feiras, contemplando cada município-sede de polo."
         ],
         answer: 0 // A
       },
       {
         topic: "6. Cultura Científica e FECITERN",
-        question: "30. Qual é o papel da FECITERN no conjunto das ações de popularização da ciência?",
+        question: "30. Qual função a FECITERN cumpre dentro das políticas de popularização da ciência no estado?",
         options: [
-          "Selecionar apenas pesquisas acadêmicas de pós-graduação.",
-          "Substituir todas as feiras escolares e territoriais.",
-          "Restringir a apresentação de projetos às escolas da capital.",
-          "Dar visibilidade à produção científica escolar e promover a troca de conhecimentos entre estudantes, professores e instituições."
+          "Avaliar e selecionar exclusivamente trabalhos acadêmicos de nível de pós-graduação.",
+          "Substituir e extinguir as mostras e feiras realizadas nas escolas e territórios.",
+          "Limitar a exposição de projetos científicos às unidades escolares da capital.",
+          "Projetar a ciência escolar e estimular o intercâmbio entre estudantes, docentes e ICTI's."
         ],
         answer: 3 // D
       }
